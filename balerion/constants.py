@@ -1,0 +1,50 @@
+VOLUME = (125 / 0.678) ** 3
+
+ASTROPARAMS = [
+    "log(SfEfficiency)", "log(SfCriticalSDNorm)",
+    "log(SnEjectionEff)", "SnEjectionScaling",
+    "SnEjectionScaling2", "log(SnReheatEff)",
+    "log(SnReheatLimit)", "SnReheatScaling",
+    "SnReheatScaling2", "log(ReincorporationEff)"
+]
+REDSHIFTS = (6, 7, 8, 9, 10)
+REDSHIFT_INDICES = {
+    6: [[8.051645433238704,
+         8.451645433238705,
+         8.851645433238705,
+         9.251645433238705,
+         9.651645433238706,
+         10.051645433238704,
+         10.451645433238705],
+        [0, 1, 2, 3, 4, 5, 6]],
+    7: [[8.101645433238705,
+         8.551645433238704,
+         8.951645433238705,
+         9.351645433238705,
+         9.751645433238705,
+         10.151645433238706],
+        [7, 8, 9, 10, 11, 12]],
+    8: [[8.251645433238705,
+         8.751645433238705,
+         9.201645433238705,
+         9.601645433238705,
+         10.001645433238705],
+        [13, 14, 15, 16, 17]],
+    9: [[8.101645433238705, 8.601645433238705, 9.351645433238705], [18, 19, 20]],
+    10: [[8.101645433238705, 8.601645433238705], [21, 22]]
+}
+NUM_ASTROPARAMS = len(ASTROPARAMS)
+NUM_OUTPUTS = 23
+
+CLASSIFIER_MODEL_TYPE = "cls"
+REGRESSOR_MODEL_TYPE = "reg"
+
+UNIFORM_TRAINING_DATASET = "uniform"
+POSTERIOR_TRAINING_DATASET = "posterior"
+COMPLETE_TRAINING_DATASET = "uniform_complete"
+
+UNIFORM_REGRESSOR_INF_VAL = -6.3
+UNIFORM_THRESHOLD_SMF = -5.797041
+
+POSTERIOR_REGRESSOR_INF_VAL = -7.1
+POSTERIOR_THRESHOLD_SMF = -6.6721025
